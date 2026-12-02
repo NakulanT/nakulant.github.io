@@ -1,124 +1,250 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Same look as the portfolio (https://nakulant.github.io/portfolio/):
+  warm paper, ink, one cobalt accent; Instrument Serif headings, Inter Tight text, JetBrains Mono labels.
+  Started from the Astro blog template (Bear Blog CSS, MIT).
+*/
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--paper: #f3efe7;
+	--paper-2: #ebe5da;
+	--ink: #141414;
+	--ink-2: #4a4740;
+	--text: #26241f;
+	--muted: #8a857b;
+	--line: rgba(20, 20, 20, 0.12);
+	--accent: #2f4bff;
+	--serif: var(--font-serif), 'Instrument Serif', Georgia, serif;
+	--sans: var(--font-sans), 'Inter Tight', system-ui, sans-serif;
+	--mono: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
+	--content-width: 720px;
+	--gutter: clamp(20px, 5vw, 72px);
 }
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
 body {
-	font-family: var(--font-atkinson);
 	margin: 0;
 	padding: 0;
+	background: var(--paper);
+	color: var(--text);
+	font: 400 18px/1.7 var(--sans);
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
 }
+/* faint paper grain, as on the portfolio */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	opacity: 0.35;
+	background-image: radial-gradient(rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+	background-size: 4px 4px;
+}
+body > * {
+	position: relative;
+	z-index: 1;
+}
+
+::selection {
+	background: var(--accent);
+	color: #fff;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
+	width: var(--content-width);
+	max-width: 100%;
 	margin: auto;
-	padding: 3em 1em;
+	padding: 4em 1em 3em;
 }
+
+/* mono label with a short rule, as on the portfolio */
+.label {
+	display: inline-block;
+	font: 500 12px/1 var(--mono);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.label::before {
+	content: '';
+	display: inline-block;
+	width: 18px;
+	height: 1px;
+	background: currentColor;
+	vertical-align: middle;
+	margin-right: 10px;
+}
+
 h1,
-h2,
+h2 {
+	font-family: var(--serif);
+	font-weight: 400;
+	color: var(--ink);
+	letter-spacing: -0.01em;
+}
+h1 {
+	font-size: clamp(40px, 6vw, 60px);
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+	margin: 0.35em 0 0.4em;
+}
+h2 {
+	font-size: clamp(28px, 3.2vw, 36px);
+	line-height: 1.1;
+	margin: 1.7em 0 0.45em;
+}
 h3,
 h4,
 h5,
 h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
+	font-family: var(--sans);
+	font-weight: 600;
+	color: var(--ink);
+	line-height: 1.3;
+	margin: 1.6em 0 0.4em;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.1em;
 }
-h4 {
-	font-size: 1.563em;
+h4,
+h5,
+h6 {
+	font-size: 1em;
 }
-h5 {
-	font-size: 1.25em;
+/* italic serif in the accent colour, only inside big titles */
+h1 em,
+h2 em,
+.accent {
+	font-family: var(--serif);
+	font-style: italic;
+	color: var(--accent);
 }
+
 strong,
 b {
-	font-weight: 700;
+	font-weight: 600;
+	color: var(--ink);
 }
+
 a {
-	color: var(--accent);
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: rgba(20, 20, 20, 0.35);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color 0.2s, text-decoration-color 0.2s;
 }
 a:hover {
 	color: var(--accent);
+	text-decoration-color: var(--accent);
 }
+
 p {
-	margin-bottom: 1em;
+	margin: 0 0 1.15em 0;
 }
-.prose p {
-	margin-bottom: 2em;
+.lede {
+	font-size: 1.1em;
+	color: var(--ink-2);
+	max-width: 600px;
 }
-textarea {
-	width: 100%;
-	font-size: 16px;
+
+ul,
+ol {
+	padding-left: 1.3em;
+	margin: 0 0 1.15em 0;
 }
-input {
-	font-size: 16px;
+li {
+	margin-bottom: 0.4em;
 }
+li::marker {
+	color: var(--muted);
+}
+
 table {
 	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.88em;
+	margin: 0.5em 0 1.6em 0;
+	display: block;
+	overflow-x: auto;
 }
+th,
+td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.6em 0.9em 0.6em 0;
+	border-bottom: 1px solid var(--line);
+}
+th {
+	font: 500 11px/1.4 var(--mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+	border-bottom: 1px solid var(--ink);
+}
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+}
+
+code,
+pre,
+kbd {
+	font-family: var(--mono);
 }
 code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	font-size: 0.84em;
+	padding: 2px 6px;
+	background-color: var(--paper-2);
+	border-radius: 4px;
+	color: var(--ink);
 }
 pre {
-	padding: 1.5em;
+	font-size: 0.78em;
+	line-height: 1.65;
+	padding: 1.1em 1.3em;
+	margin: 0.4em 0 1.6em 0;
+	border: 1px solid var(--line);
 	border-radius: 8px;
+	background-color: var(--paper-2) !important;
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
 }
+
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+	border-left: 2px solid var(--accent);
+	padding: 0 0 0 1.1em;
+	margin: 0 0 1.15em 0;
+	color: var(--ink-2);
 }
+
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--line);
+	margin: 2.2em 0;
 }
+
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 17px;
 	}
 	main {
-		padding: 1em;
+		padding: 2.5em 1em 2em;
 	}
 }
 
@@ -130,12 +256,8 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
 	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }

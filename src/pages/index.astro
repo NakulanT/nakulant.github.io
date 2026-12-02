@@ -14,20 +14,28 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Hi, I'm Nakulan.</h1>
-			<p>
-				I build tools for AI agents and developer workflows: observability for agents on AWS
-				Bedrock AgentCore, shared CI checks with AI code review, and a second brain for Claude
-				Code. This is where I write about how they work and what I learned building them.
+			<span class="label">Writing</span>
+			<h1>Notes from building <em>AI tools</em>.</h1>
+			<p class="lede">
+				How the tools I build and publish work, and what I learned building them: observability for
+				agents on AWS Bedrock AgentCore, shared CI checks with AI code review, and a second brain for
+				Claude Code.
 			</p>
-			<h2>Posts</h2>
-			<PostList posts={posts} />
+			<div class="list">
+				<PostList posts={posts} />
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.list {
+		margin-top: 3em;
+	}
+</style>

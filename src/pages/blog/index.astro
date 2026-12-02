@@ -14,14 +14,23 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<BaseHead title={`All posts | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
+			<span class="label">All posts</span>
 			<h1>Blog</h1>
-			<PostList posts={posts} />
+			<div class="list">
+				<PostList posts={posts} />
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.list {
+		margin-top: 2.5em;
+	}
+</style>

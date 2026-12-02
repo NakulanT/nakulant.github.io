@@ -9,17 +9,18 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<ul class="posts">
+<ol class="posts">
 	{posts.map((post) => (
 		<li>
 			<a href={`/blog/${post.id}/`}>
-				<h3 class="title">{post.data.title}</h3>
+				<span class="post-date"><FormattedDate date={post.data.pubDate} /></span>
+				<span class="post-title">{post.data.title}</span>
+				<span class="post-desc">{post.data.description}</span>
+				<span class="post-go" aria-hidden="true">→</span>
 			</a>
-			<p class="date"><FormattedDate date={post.data.pubDate} /></p>
-			<p class="description">{post.data.description}</p>
 		</li>
 	))}
-</ul>
+</ol>
 
 <style>
 	.posts {
@@ -28,30 +29,54 @@ const { posts } = Astro.props;
 		padding: 0;
 	}
 	.posts li {
-		padding: 1.25em 0;
-		border-bottom: 1px solid rgba(var(--gray), 25%);
+		margin: 0;
+		border-top: 1px solid var(--line);
 	}
 	.posts li:last-child {
-		border-bottom: none;
+		border-bottom: 1px solid var(--line);
 	}
 	.posts a {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 6px 24px;
+		padding: 26px 0;
 		text-decoration: none;
+		color: var(--ink);
+		transition: padding 0.25s;
 	}
-	.title {
-		margin: 0 0 0.25em 0;
-		color: rgb(var(--black));
-		line-height: 1.25;
+	.posts a:hover {
+		padding-left: 10px;
+		color: var(--ink);
 	}
-	.posts a:hover .title {
-		color: rgb(var(--accent));
+	.post-date {
+		font: 500 12px/1 var(--mono);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
 	}
-	.date {
-		margin: 0 0 0.5em 0;
-		font-size: 0.9em;
-		color: rgb(var(--gray));
+	.post-title {
+		grid-column: 1;
+		font: 400 clamp(26px, 2.6vw, 32px)/1.12 var(--serif);
+		transition: color 0.25s;
 	}
-	.description {
-		margin: 0;
-		color: rgb(var(--gray-dark));
+	.posts a:hover .post-title {
+		color: var(--accent);
+	}
+	.post-desc {
+		grid-column: 1;
+		font-size: 15.5px;
+		line-height: 1.6;
+		color: var(--ink-2);
+	}
+	.post-go {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		align-self: center;
+		font-size: 18px;
+		transition: transform 0.25s, color 0.25s;
+	}
+	.posts a:hover .post-go {
+		transform: translateX(4px);
+		color: var(--accent);
 	}
 </style>
