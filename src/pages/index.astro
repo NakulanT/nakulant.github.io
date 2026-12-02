@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Hi, I'm Nakulan.</h1>
+			<p>
+				I build tools for AI agents and developer workflows: observability for agents on AWS
+				Bedrock AgentCore, shared CI checks with AI code review, and a second brain for Claude
+				Code. This is where I write about how they work and what I learned building them.
+			</p>
+			<h2>Posts</h2>
+			<PostList posts={posts} />
+		</main>
+		<Footer />
+	</body>
+</html>

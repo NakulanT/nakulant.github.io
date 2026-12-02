@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+import { GITHUB_URL } from '../consts';
+---
+
+<Layout
+	title="About"
+	description="Who writes this blog and what it covers."
+	pubDate={new Date('2026-12-02')}
+>
+	<p>
+		I'm Nakulan, a developer working on AI agents, cloud infrastructure and the tooling around
+		them.
+	</p>
+	<p>I write here about the tools I build and publish:</p>
+	<ul>
+		<li><strong>agentcore-dashboard-metrics</strong>: logging and Grafana dashboards for agents on AWS Bedrock AgentCore (PyPI).</li>
+		<li><strong>@ci-guardian/ai-pipeline</strong>: shared CI checks and AI code review for GitLab and GitHub (npm).</li>
+		<li><strong>brain</strong>: a Claude Code plugin that keeps a second brain in Obsidian (open source).</li>
+	</ul>
+	<p>Code: <a href={GITHUB_URL}>github.com/NakulanT</a></p>
+</Layout>
